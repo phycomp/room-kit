@@ -1,0 +1,29 @@
+{
+  "channel": "gumroad",
+  "channel_name": "Gumroad",
+  "market": "store",
+  "manifest": "modular-home-kit",
+  "title_zh": "modular-home-kit｜模組化家庭空間套件",
+  "title_en": "Modular Home Kit",
+  "assets": [
+    "modular-home-kit.blend",
+    "modular-home-kit-library.glb",
+    "modular-home-kit-sample.glb"
+  ],
+  "status": "ready",
+  "price_usd": 29.0,
+  "payout": "約 90%",
+  "formats": [
+    ".glb",
+    ".blend",
+    ".zip"
+  ],
+  "upload_api": false,
+  "license_tiers": [
+    "個人使用",
+    "商業列印轉售",
+    "延伸授權（禁止 Amazon 轉售）"
+  ],
+  "note": "自有商店，客戶名單自有；無市集 discovery，流量要自己帶。",
+  "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+}

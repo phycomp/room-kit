@@ -1,0 +1,28 @@
+{
+  "channel": "pixup",
+  "channel_name": "Phrozen PIXUP",
+  "market": "local",
+  "manifest": "modular-home-kit",
+  "title_zh": "modular-home-kit｜模組化家庭空間套件",
+  "title_en": "Modular Home Kit",
+  "assets": [
+    "modular-home-kit-library.glb",
+    "modular-home-kit-sample.glb"
+  ],
+  "status": "ready",
+  "price_usd": 17.0,
+  "payout": "依平台條款",
+  "formats": [
+    ".stl",
+    ".3mf",
+    ".glb"
+  ],
+  "upload_api": false,
+  "license_tiers": [
+    "個人使用",
+    "商業列印轉售",
+    "延伸授權（禁止 Amazon 轉售）"
+  ],
+  "note": "中文在地模型圖庫，適合台灣設計師與中文金流客服；條款須洽談確認。",
+  "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+}

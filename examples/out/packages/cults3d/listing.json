@@ -1,0 +1,25 @@
+{
+  "channel": "cults3d",
+  "channel_name": "Cults3D",
+  "market": "print",
+  "manifest": "modular-home-kit",
+  "title_zh": "modular-home-kit｜模組化家庭空間套件",
+  "title_en": "Modular Home Kit",
+  "assets": [],
+  "status": "needs_derivative",
+  "price_usd": 15.0,
+  "payout": "約 80%",
+  "formats": [
+    ".stl",
+    ".3mf",
+    ".obj"
+  ],
+  "upload_api": false,
+  "license_tiers": [
+    "個人使用",
+    "商業列印轉售",
+    "延伸授權（禁止 Amazon 轉售）"
+  ],
+  "note": "列印社群大；需可列印 STL/3MF，預覽多為圖片；AI 模型預設隱藏。",
+  "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+}

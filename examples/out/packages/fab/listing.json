@@ -1,0 +1,27 @@
+{
+  "channel": "fab",
+  "channel_name": "Fab (Epic)",
+  "market": "game",
+  "manifest": "modular-home-kit",
+  "title_zh": "modular-home-kit｜模組化家庭空間套件",
+  "title_en": "Modular Home Kit",
+  "assets": [
+    "modular-home-kit-library.glb",
+    "modular-home-kit-sample.glb"
+  ],
+  "status": "ready",
+  "price_usd": 25.5,
+  "payout": "88%",
+  "formats": [
+    ".glb",
+    ".fbx"
+  ],
+  "upload_api": false,
+  "license_tiers": [
+    "個人使用",
+    "商業列印轉售",
+    "延伸授權（禁止 Amazon 轉售）"
+  ],
+  "note": "即時渲染／UE 生態；費率最高，但 discovery 仍在成熟中；AI 模型需標示。",
+  "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+}

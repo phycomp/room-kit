@@ -1,0 +1,29 @@
+{
+  "channel": "github",
+  "channel_name": "GitHub Release",
+  "market": "source",
+  "manifest": "modular-home-kit",
+  "title_zh": "modular-home-kit｜模組化家庭空間套件",
+  "title_en": "Modular Home Kit",
+  "assets": [
+    "modular-home-kit.blend",
+    "modular-home-kit-library.glb",
+    "modular-home-kit-sample.glb"
+  ],
+  "status": "ready",
+  "price_usd": 0.0,
+  "payout": "0%（引流用）",
+  "formats": [
+    ".glb",
+    ".blend",
+    ".zip"
+  ],
+  "upload_api": false,
+  "license_tiers": [
+    "個人使用",
+    "商業列印轉售",
+    "延伸授權（禁止 Amazon 轉售）"
+  ],
+  "note": "開源工具鏈與範例，換取信任與 inbound 名單；核心模組免費。",
+  "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+}

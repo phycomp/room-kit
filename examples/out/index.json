@@ -1,0 +1,145 @@
+{
+  "generator": "cubicrouter",
+  "manifest": "modular-home-kit",
+  "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。",
+  "packages": [
+    {
+      "channel": "fab",
+      "channel_name": "Fab (Epic)",
+      "market": "game",
+      "manifest": "modular-home-kit",
+      "title_zh": "modular-home-kit｜模組化家庭空間套件",
+      "title_en": "Modular Home Kit",
+      "assets": [
+        "modular-home-kit-library.glb",
+        "modular-home-kit-sample.glb"
+      ],
+      "status": "ready",
+      "price_usd": 25.5,
+      "payout": "88%",
+      "formats": [
+        ".glb",
+        ".fbx"
+      ],
+      "upload_api": false,
+      "license_tiers": [
+        "個人使用",
+        "商業列印轉售",
+        "延伸授權（禁止 Amazon 轉售）"
+      ],
+      "note": "即時渲染／UE 生態；費率最高，但 discovery 仍在成熟中；AI 模型需標示。",
+      "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+    },
+    {
+      "channel": "cults3d",
+      "channel_name": "Cults3D",
+      "market": "print",
+      "manifest": "modular-home-kit",
+      "title_zh": "modular-home-kit｜模組化家庭空間套件",
+      "title_en": "Modular Home Kit",
+      "assets": [],
+      "status": "needs_derivative",
+      "price_usd": 15.0,
+      "payout": "約 80%",
+      "formats": [
+        ".stl",
+        ".3mf",
+        ".obj"
+      ],
+      "upload_api": false,
+      "license_tiers": [
+        "個人使用",
+        "商業列印轉售",
+        "延伸授權（禁止 Amazon 轉售）"
+      ],
+      "note": "列印社群大；需可列印 STL/3MF，預覽多為圖片；AI 模型預設隱藏。",
+      "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+    },
+    {
+      "channel": "pixup",
+      "channel_name": "Phrozen PIXUP",
+      "market": "local",
+      "manifest": "modular-home-kit",
+      "title_zh": "modular-home-kit｜模組化家庭空間套件",
+      "title_en": "Modular Home Kit",
+      "assets": [
+        "modular-home-kit-library.glb",
+        "modular-home-kit-sample.glb"
+      ],
+      "status": "ready",
+      "price_usd": 17.0,
+      "payout": "依平台條款",
+      "formats": [
+        ".stl",
+        ".3mf",
+        ".glb"
+      ],
+      "upload_api": false,
+      "license_tiers": [
+        "個人使用",
+        "商業列印轉售",
+        "延伸授權（禁止 Amazon 轉售）"
+      ],
+      "note": "中文在地模型圖庫，適合台灣設計師與中文金流客服；條款須洽談確認。",
+      "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+    },
+    {
+      "channel": "gumroad",
+      "channel_name": "Gumroad",
+      "market": "store",
+      "manifest": "modular-home-kit",
+      "title_zh": "modular-home-kit｜模組化家庭空間套件",
+      "title_en": "Modular Home Kit",
+      "assets": [
+        "modular-home-kit.blend",
+        "modular-home-kit-library.glb",
+        "modular-home-kit-sample.glb"
+      ],
+      "status": "ready",
+      "price_usd": 29.0,
+      "payout": "約 90%",
+      "formats": [
+        ".glb",
+        ".blend",
+        ".zip"
+      ],
+      "upload_api": false,
+      "license_tiers": [
+        "個人使用",
+        "商業列印轉售",
+        "延伸授權（禁止 Amazon 轉售）"
+      ],
+      "note": "自有商店，客戶名單自有；無市集 discovery，流量要自己帶。",
+      "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+    },
+    {
+      "channel": "github",
+      "channel_name": "GitHub Release",
+      "market": "source",
+      "manifest": "modular-home-kit",
+      "title_zh": "modular-home-kit｜模組化家庭空間套件",
+      "title_en": "Modular Home Kit",
+      "assets": [
+        "modular-home-kit.blend",
+        "modular-home-kit-library.glb",
+        "modular-home-kit-sample.glb"
+      ],
+      "status": "ready",
+      "price_usd": 0.0,
+      "payout": "0%（引流用）",
+      "formats": [
+        ".glb",
+        ".blend",
+        ".zip"
+      ],
+      "upload_api": false,
+      "license_tiers": [
+        "個人使用",
+        "商業列印轉售",
+        "延伸授權（禁止 Amazon 轉售）"
+      ],
+      "note": "開源工具鏈與範例，換取信任與 inbound 名單；核心模組免費。",
+      "disclaimer": "視覺化／模擬用，非建築師簽證圖，不可施工。"
+    }
+  ]
+}
