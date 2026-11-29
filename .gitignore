@@ -6,3 +6,5 @@ __pycache__/
 *.key
 .venv/
 .DS_Store
+.payments/
+event.json

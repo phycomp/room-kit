@@ -12,9 +12,10 @@
 | 驗證 | `verify.py` | 檢查 manifest、GLB、重新載入、算圖差異 |
 | **cubicrouter** | `cubicrouter/` | 用途 → 格式 → 授權 → 通路，產出「可直接貼上」的上架包 |
 | 展示服務 | `cubicrouter/showcase.py`、`app.py` | 替自己或創客產靜態展示頁與 model-card |
-| 前台 | `app.py` | Streamlit 四頁：模組庫／cubicrouter／展示服務／驗證 |
+| 前台 | `app.py` | Streamlit 五頁：模組庫／cubicrouter／展示服務／驗證／金流 |
+| 金流 | `payments/` | provider 抽象、費率試算、訂單、webhook 驗證、CLI |
 
-**設計限制（誠實講）**：Fab、CGTrader、Cults3D、PIXUP 多無公開上傳 API，所以 cubicrouter 只產包，不自動上傳；只對有 API 的通路（GitHub Release、自有商店）保留未來全自動的空間。本次不串接金流。本機側不呼叫外部付費 API。
+**設計限制（誠實講）**：Fab、CGTrader、Cults3D、PIXUP 多無公開上傳 API，所以 cubicrouter 只產包，不自動上傳；只對有 API 的通路（GitHub Release、自有商店）保留未來全自動的空間。金流已串接，但本機預設 `mock` provider，不呼叫外部付費 API、不產生真實扣款。
 
 ## 商業模式定位
 
@@ -76,9 +77,27 @@ python3 -m cubicrouter.cli showcase \
 # 5. Streamlit 前台
 streamlit run app.py
 
-# 6. 測試
+# 6. 金流（預設 mock，免金鑰、不扣款）
+python3 -m payments.cli quote --amount 29 --provider stripe
+python3 -m payments.cli quote --amount 29 --provider newebpay --currency twd
+python3 -m payments.cli checkout --amount 29 --item "三件共創樣品" --creator "在地創客工作站"
+python3 -m payments.cli orders
+
+# 7. 測試
 python3 -m unittest discover -s tests -v
 ```
+
+### 金流設定（只有需要真實收款時才做）
+
+| 環境變數 | 用途 |
+|---|---|
+| `PAYMENT_PROVIDER` | `mock`（預設）或 `stripe` |
+| `STRIPE_SECRET_KEY` | Stripe secret key；**只從 env 讀，绝不寫入 repo** |
+| `STRIPE_WEBHOOK_SECRET` | 驗證 webhook 簽章 |
+| `PAYMENT_MODE` | 使用 live key 時必須明確設為 `live`；預設 `test` |
+| `PAYMENT_ORDERS_PATH` | 訂單 JSONL 路徑，預設 `.payments/orders.jsonl`（已 gitignore） |
+
+真實收款前需自行申請 Stripe 帳號並設定 webhook；repo 內沒有任何金鑰。台灣在地小量建議藍新 NewebPay（費率試算已內建，API 需合約後再接）。完整決策依據：`~/高科技/3D渲染引擎與格式盈利分析.md`。
 
 `examples/out/` 是以上指令的實際產出範例，可直接查看 `index.json`、`packages/*/listing.md` 與 `showcase/index.html`。
 

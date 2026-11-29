@@ -1,6 +1,7 @@
-"""room-kit Streamlit：模組庫 / cubicrouter / 展示服務 / 驗證。
+"""room-kit Streamlit：模組庫 / cubicrouter / 展示服務 / 驗證 / 金流。
 
-本機自用，不呼叫外部付費 API，不處理金流。
+本機預設使用 mock provider，不呼叫外部付費 API；
+切換真實 provider 時金鑰只從環境變數讀取，repo 內不存放任何金鑰。
 """
 
 from __future__ import annotations
@@ -16,6 +17,10 @@ import streamlit as st
 from cubicrouter.channels import CHANNELS
 from cubicrouter.listing_router import build_packages, load_manifest
 from cubicrouter.showcase import build_showcase
+from payments.errors import PaymentError
+from payments.fees import quote_fee
+from payments.provider import get_provider
+from payments.service import PaymentService
 
 DEFAULT_ASSETS = Path.home() / "3d-deliverables" / "output"
 MANIFEST_NAME = "modular-home-kit.manifest.json"
@@ -41,7 +46,7 @@ def zip_dir(root: Path) -> bytes:
 
 st.set_page_config(page_title="room-kit × cubicrouter", page_icon="🧊", layout="wide")
 st.title("🧊 room-kit × cubicrouter")
-st.caption("模組化 3D 套件 ｜ 多通路上架包 ｜ 創客展示服務 ｜ 本機驗證")
+st.caption("模組化 3D 套件 ｜ 多通路上架包 ｜ 創客展示服務 ｜ 本機驗證 ｜ 金流")
 
 assets_text = st.sidebar.text_input("assets 目錄", str(DEFAULT_ASSETS))
 assets_dir = Path(assets_text).expanduser()
@@ -53,8 +58,8 @@ if not manifest_path.is_file():
 
 manifest = load_manifest(manifest_path)
 
-tab1, tab2, tab3, tab4 = st.tabs(
-    ["📦 模組庫", "🧭 cubicrouter", "🖼 展示服務", "✅ 驗證"]
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
+    ["📦 模組庫", "🧭 cubicrouter", "🖼 展示服務", "✅ 驗證", "💳 金流"]
 )
 
 # ---------------- 模組庫 ----------------
@@ -97,7 +102,7 @@ with tab2:
     st.subheader("通路路由")
     st.caption(
         "由單一 manifest 產生多通路「可直接貼上」上架包；"
-        "不自動上傳、不串接金流。列印通路缺 STL/3MF 會標 needs_derivative。"
+        "不自動上傳。列印通路缺 STL/3MF 會標 needs_derivative。"
     )
     defaults = [k for k in ("fab", "cults3d", "pixup", "gumroad") if k in CHANNELS]
     selected = st.multiselect(
@@ -172,3 +177,81 @@ with tab4:
         use_container_width=True,
         hide_index=True,
     )
+
+# ---------------- 金流 ----------------
+with tab5:
+    st.subheader("金流：費率試算與收款訂單")
+    st.caption(
+        "金鑰只從環境變數讀取，repo 內沒有任何金鑰；預設 mock provider 不扣款。"
+        "費率為決策用估算，實際依業者核准合約。"
+    )
+    try:
+        provider = get_provider()
+        service = PaymentService(provider=provider)
+        st.info(
+            f"目前 provider：`{provider.name}` ｜ 模式：`{provider.mode}` ｜ "
+            f"{'真實收款' if provider.is_live else '不會產生真實扣款'}"
+        )
+    except PaymentError as exc:
+        st.error(str(exc))
+        st.stop()
+
+    st.markdown("#### 手續費試算")
+    q_amount = st.number_input("金額", min_value=1.0, value=29.0, step=1.0)
+    q_currency = st.selectbox("幣別", ["usd", "twd"])
+    q_cols = st.columns(2)
+    for col, name in zip(q_cols, ("stripe", "newebpay")):
+        with col:
+            quote = quote_fee(name, q_amount, q_currency)
+            st.metric(f"{name} 實收", f"{q_currency.upper()} {quote.net:.2f}")
+            st.caption(quote.detail)
+
+    st.markdown("#### 建立訂單")
+    p_amount = st.number_input("收款金額", min_value=1.0, value=29.0, step=1.0, key="pay_amount")
+    p_item = st.text_input("商品", "三件共創樣品")
+    p_creator = st.text_input("創客／工作室", "在地創客工作站")
+    if st.button("建立收款訂單", type="primary"):
+        try:
+            order = service.create_order(
+                amount=p_amount, item=p_item, creator=p_creator, currency=q_currency
+            )
+            st.success(f"訂單已建立：{order.session_id}（{order.checkout_url}）")
+        except PaymentError as exc:
+            st.error(str(exc))
+
+    st.markdown("#### 本地訂單")
+    orders = service.list_orders()
+    if orders:
+        st.dataframe(
+            [
+                {
+                    "session": o.session_id,
+                    "provider": o.provider,
+                    "模式": o.mode,
+                    "金額": f"{o.currency.upper()} {o.amount:.2f}",
+                    "狀態": o.status.value,
+                    "商品": o.item,
+                }
+                for o in reversed(orders)
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+    else:
+        st.caption("尚無訂單")
+
+    with st.expander("Webhook 驗收（mock）"):
+        st.caption("把下面 payload 存成 event.json，再用 CLI 驗證狀態更新。")
+        st.code(
+            "python3 -m payments.cli verify-webhook --payload-file event.json\n"
+            "python3 -m payments.cli orders",
+            language="bash",
+        )
+        if orders:
+            st.code(
+                json.dumps(
+                    {"session_id": orders[-1].session_id, "status": "paid"},
+                    ensure_ascii=False,
+                ),
+                language="json",
+            )
